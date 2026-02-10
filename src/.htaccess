@@ -143,7 +143,6 @@ ErrorDocument 504 /error.php?code=504
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-
   RewriteCond %{REQUEST_FILENAME} /api.php$ [NC]
   RewriteCond %{REQUEST_METHOD} !^(POST) [NC]
   RewriteRule ^.* - [F]
@@ -155,8 +154,6 @@ ErrorDocument 504 /error.php?code=504
   RewriteRule ^sitemap-([a-z]{2})\.xml$ index.php?language=$1&nv=SitemapIndex [L]
   RewriteRule ^sitemap-([a-z]{2})\.([a-zA-Z0-9\-]+)\.xml$ index.php?language=$1&nv=$2&op=sitemap [L]
   RewriteRule ^sitemap-([a-z]{2})\.([a-zA-Z0-9\-]+)\.([a-zA-Z0-9\-]+)\.xml$ index.php?language=$1&nv=$2&op=sitemap/$3 [L]
-  RewriteRule ^api/(en|fr|vi)/([a-zA-Z0-9]+)/([a-zA-Z0-9]+)/?$ api.php?language=$1&module=$2&action=$3 [L]
-  RewriteRule ^api/(en|fr|vi)/([a-zA-Z0-9]+)/?$ api.php?language=$1&action=$2 [L]
   RewriteRule ^api/([a-zA-Z0-9]+)/([a-zA-Z0-9]+)/?$ api.php?module=$1&action=$2 [L]
   RewriteRule ^api/([a-zA-Z0-9]+)/?$ api.php?action=$1 [L]
 
@@ -167,8 +164,6 @@ ErrorDocument 504 /error.php?code=504
   RewriteRule (.*)(/|\.html)$ index.php [L]
 
   RewriteRule (.*)tag/([^?]+)$ index.php [L]
-  RewriteRule ^([a-zA-Z0-9\-\/]+)/([a-zA-Z0-9\-]+)$ /$1/$2/ [L,R=301]
-  RewriteRule ^([a-zA-Z0-9\-]+)$ /$1/ [L,R=301]
 </IfModule>
 
 #NUKEVIET_REWRITE_END
